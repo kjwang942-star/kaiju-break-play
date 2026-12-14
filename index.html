@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><link rel="icon" href="data:,">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>我来拯救世界 · I WILL SAVE THE WORLD</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./1b3353a08e5763f1cd2e8f59.css">
 </head>
 <body data-screen="boot">
   <canvas id="world" tabindex="0" aria-label="星港市战场"></canvas>
@@ -48,13 +48,22 @@
         <div>立即生效，弱点和破坏判定不变。<span id="qualitySession" hidden>此设备无法保存设置，本次选择仅在当前页面生效。</span></div>
       </div>
     </div>
-    <button id="musicToggle" type="button" aria-label="背景音乐音量" title="背景音乐" aria-controls="musicOptions" aria-expanded="false">
+    <button id="musicToggle" type="button" aria-label="背景音乐与角色配音" title="背景音乐与角色配音" aria-controls="musicOptions" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4.2 21 2v13a4 3.3 0 1 1-2.6-3.1V7.1L10 8.5v9.3a4 3.3 0 1 1-2.6-3.1V4.3Z"/></svg>
     </button>
-    <div id="musicOptions" role="group" aria-label="音乐设置" hidden>
+    <div id="musicOptions" role="group" aria-label="音量设置" hidden>
       <label for="musicVolume">背景音乐 <output id="musicLevel" for="musicVolume">65%</output></label>
       <input type="range" id="musicVolume" min="0" max="100" step="1" value="65" aria-label="背景音乐音量">
       <small id="musicTrack">音量调至 0 可单独关闭音乐</small>
+      <div id="voiceControl">
+        <label for="voiceSwitch">角色配音<input type="checkbox" id="voiceSwitch" role="switch" checked></label>
+        <output id="voiceLevel" for="voiceVolume">85%</output>
+      </div>
+      <input type="range" id="voiceVolume" min="0" max="100" step="1" value="85" aria-label="角色配音音量">
+      <button type="button" id="voicePreview">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13l11-6.5z"/></svg>
+        试听当前职业
+      </button>
     </div>
     <button id="sound" aria-label="关闭全部声音" title="关闭全部声音"><i class="sound"></i></button>
     <button id="full" aria-label="切换全屏" title="全屏"><i class="full"></i></button>
@@ -66,7 +75,16 @@
       <div><b>救世行动组</b><small>// WORLD SAVIOR SQUAD</small></div>
     </div>
     <div class="base">
-      <div class="ident"><i></i>星港市　/　中央街区</div>
+      <div class="menuCues">
+        <div class="ident"><i></i>星港市　/　中央街区</div>
+        <button id="playPrologue" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 26 22" aria-hidden="true">
+            <path d="M2 1h22v17H2zM6 21h20V5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 5v9l8-4.5Z" fill="currentColor"/>
+          </svg>
+          <span>开场漫画</span>
+        </button>
+      </div>
       <h1>我来<span>拯救世界</span></h1>
       <div class="subtitle">I WILL SAVE THE WORLD</div>
       <div class="choices">
@@ -156,7 +174,8 @@
       <div class="guidePane" data-pane="controls">
         <div class="row"><span>移动 · 跳跃 · 翻滚闪避</span><b>WASD / 方向键 · 空格 · E</b></div>
         <div class="row"><span>瞄准 · 开火 · 放大 / 突进</span><b>鼠标移动 · 左键 · 右键</b></div>
-        <div class="row"><span>钩锁 · 摆荡 · 松钩</span><b>Q（45米内）· A/D · 空格</b></div>
+        <div class="row"><span>发射 / 立即收钩</span><b>Q（45 米内）· 再按 Q</b></div>
+        <div class="row"><span>摆荡 · 松钩 · 翼兵换钩</span><b>A/D · 空格 · C</b></div>
         <div class="row"><span>职业位移 · 终极技能</span><b>Shift · F</b></div>
         <div class="row"><span>切换职业 · 装填 · 重建/救援</span><b>1 – 5 / 滚轮 · R · 长按 X</b></div>
         <div class="row"><span>暂停菜单 · 菜单操控</span><b>Esc / P · WASD + Enter</b></div>
@@ -198,7 +217,7 @@
       <div class="guidePane" data-pane="roles" hidden>
         <div class="guideCard accent">
           <b>自由翼兵 · 沈砚（弧光刃）</b>
-          <p>钩中胸口核心自动飞斩并贴附 <em>2.4 秒</em>，按住左键连斩；钩中其他部位按住 <em>A / D</em> 绕背。空中按 <em>Q</em> 换钩（每命中 4 次补充 1 次），右键朝准星或方向突进。满能按 <em>F</em> 发动「流光八斩」，近战距离 <em>5.2 米</em>。</p>
+          <p>钩中胸口核心自动飞斩并贴附 <em>2.4 秒</em>，按住左键连斩。钩中其他部位时按住 <em>A / D</em> 绕背。再按 <em>Q</em> 立即收钩，空格借惯性跳离。按 <em>C</em> 换钩，每命中 4 次补充 1 次。右键朝准星或方向突进。满能按 <em>F</em> 发动「流光八斩」，近战距离 <em>5.2 米</em>。</p>
         </div>
         <div class="guideCard">
           <b>突击 / 火箭 / 狙击 / 医疗</b>
@@ -295,6 +314,6 @@
   </section>
 
   <div id="toast" role="status" hidden></div>
-  <script src="./game.js"></script>
+  <script src="./ad980fe7cfb589eaa60661d8.js"></script>
 </body>
 </html>
