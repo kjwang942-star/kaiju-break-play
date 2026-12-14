@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>我来拯救世界 · I WILL SAVE THE WORLD</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-screen="boot">
+  <canvas id="world" tabindex="0" aria-label="星港市战场"></canvas>
+  <div id="menuBackdrop" aria-hidden="true"></div>
+  <div id="shade"></div>
+  <div id="frameRate" hidden></div>
+
+  <section id="boot" data-page="boot" aria-label="正在加载我来拯救世界">
+    <div class="bootTape bootTapeTop" aria-hidden="true">
+      <span>EMERGENCY // 我来拯救世界 // I WILL SAVE THE WORLD // 紧急出击 // KAIJU ALERT // 救世行动启动 //&nbsp;</span>
+      <span>EMERGENCY // 我来拯救世界 // I WILL SAVE THE WORLD // 紧急出击 // KAIJU ALERT // 救世行动启动 //&nbsp;</span>
+    </div>
+    <div class="bootStage">
+      <div class="bootTag"><i></i>EMERGENCY // 紧急出击</div>
+      <strong class="bootTitle">我来<span>拯救世界</span></strong>
+      <div class="bootSub">I WILL SAVE THE WORLD</div>
+      <div class="bootMeter">
+        <div class="bootBar"><i id="bootFill"></i></div>
+        <div class="bootMeta"><p id="progress">正在部署救世战场…</p><span id="bootPct">08%</span></div>
+      </div>
+      <div class="bootTip" id="bootTip"><span>TIP</span><b>瞄准巨兽胸口核心按 Q，自由翼兵可触发空中贴身连斩</b></div>
+    </div>
+    <div class="bootTape bootTapeBottom" aria-hidden="true">
+      <span>WORLD SAVIOR SQUAD // 01 熔潮 // 02 霜棘 // 03 烬皇 // 04 砧岳 // 05 裂礁 // 06 渊蛇 // 准备投入战斗 //&nbsp;</span>
+      <span>WORLD SAVIOR SQUAD // 01 熔潮 // 02 霜棘 // 03 烬皇 // 04 砧岳 // 05 裂礁 // 06 渊蛇 // 准备投入战斗 //&nbsp;</span>
+    </div>
+  </section>
+
+  <nav id="tools">
+    <div id="quality">
+      <button id="qualityToggle" type="button" aria-expanded="false" aria-controls="qualityOptions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="M8 21h8M12 18v3M5 11V7h4m6 8h4v-4"/></svg>
+        <span>画质</span><strong id="qualityMode" aria-live="polite">自动</strong><i aria-hidden="true"></i>
+      </button>
+      <div id="qualityOptions" role="group" aria-label="画质设置" hidden>
+        <button type="button" data-graphics="auto"><b>自动</b><small id="qualityAuto"></small></button>
+        <button type="button" data-graphics="low"><b>低配模式</b><small>降低渲染分辨率，简化光影、远景和碎片</small></button>
+        <button type="button" data-graphics="high"><b>高清</b><small>保留动态阴影和更多场景细节</small></button>
+        <label id="motionControl"><span>动态界面 <small id="motionMode"></small></span><input type="checkbox" id="motionSwitch" checked></label>
+        <label id="meterSwitch"><span>显示帧率和渲染分辨率</span><input type="checkbox" id="showFrameRate"></label>
+        <div>立即生效，弱点和破坏判定不变。<span id="qualitySession" hidden>此设备无法保存设置，本次选择仅在当前页面生效。</span></div>
+      </div>
+    </div>
+    <button id="musicToggle" type="button" aria-label="背景音乐音量" title="背景音乐" aria-controls="musicOptions" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4.2 21 2v13a4 3.3 0 1 1-2.6-3.1V7.1L10 8.5v9.3a4 3.3 0 1 1-2.6-3.1V4.3Z"/></svg>
+    </button>
+    <div id="musicOptions" role="group" aria-label="音乐设置" hidden>
+      <label for="musicVolume">背景音乐 <output id="musicLevel" for="musicVolume">65%</output></label>
+      <input type="range" id="musicVolume" min="0" max="100" step="1" value="65" aria-label="背景音乐音量">
+      <small id="musicTrack">音量调至 0 可单独关闭音乐</small>
+    </div>
+    <button id="sound" aria-label="关闭全部声音" title="关闭全部声音"><i class="sound"></i></button>
+    <button id="full" aria-label="切换全屏" title="全屏"><i class="full"></i></button>
+  </nav>
+
+  <section id="menu" data-page="menu" hidden>
+    <div id="brand">
+      <svg viewBox="0 0 54 48" aria-hidden="true"><path fill="currentColor" d="M27 2 50 11 43 32 27 46 11 32 4 11Zm-4 10-7 13h9l-4 12 15-16h-9l5-9Z"/></svg>
+      <div><b>救世行动组</b><small>// WORLD SAVIOR SQUAD</small></div>
+    </div>
+    <div class="base">
+      <div class="ident"><i></i>星港市　/　中央街区</div>
+      <h1>我来<span>拯救世界</span></h1>
+      <div class="subtitle">I WILL SAVE THE WORLD</div>
+      <div class="choices">
+        <button class="primary" id="solo">
+          <svg class="ctaIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z" fill="currentColor"/></svg>
+          <span>单人作战</span><small id="campaignInfo"></small><b></b>
+        </button>
+        <button id="multi">
+          <svg class="ctaIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v1H2v-1Zm14.5-4.7c2.9.3 5.5 2 5.5 4.7v1h-4.5v-1c0-1.9-.6-3.5-1.7-4.7h.7Z" fill="currentColor"/></svg>
+          <span>多人联机</span><small>2 – 4 人</small><b></b>
+        </button>
+      </div>
+      <div class="menuNav">
+        <button id="classes"><svg viewBox="0 0 24 24"><path d="M3 5l9 5 9-5M3 11l9 5 9-5M3 17l9 5 9-5"/></svg><span id="currentRole">突击兵</span><em class="swapGlyph" aria-hidden="true">⇄</em></button>
+        <button id="collection"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 01-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5M6 21h12"/></svg>成就 <small id="boardCount"></small></button>
+        <button id="help"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4ZM8 9h2m3 0h2m3 0h-1M8 13h8"/></svg>指南</button>
+      </div>
+    </div>
+    <div class="folio">
+      <button id="previousBoss" aria-label="上一只巨兽">‹</button>
+      <div class="specimen">
+        <div><small id="heroID"></small><span id="heroName"></span><small id="heroType"></small><em id="heroSeen"></em></div>
+        <div id="heroBars"></div>
+      </div>
+      <button id="nextBoss" aria-label="下一只巨兽">›</button>
+    </div>
+    <div id="crewDeck">
+      <button id="prevPilot" aria-label="上一位队员">‹</button>
+      <button id="crewFile" aria-label="查看队员档案"><span id="crewPortrait"></span><span><b id="crewName"></b><i id="crewRole"></i><small id="crewBrief"></small></span></button>
+      <button id="nextPilot" aria-label="下一位队员">›</button>
+    </div>
+    <div class="homeFoot"><i></i>挑战记录　<b id="archiveCount"></b></div>
+  </section>
+
+  <section data-page="hunt" id="hunt" class="panel" hidden>
+    <div class="rowTitle"><h2>选择巨兽</h2><span id="huntStep"></span></div>
+    <div id="huntStage"></div>
+    <div class="creature"><b id="huntTitle"></b><span id="huntTrait"></span></div><p id="tactic"></p>
+    <div class="rowTitle"><h3>作战难度</h3><small id="huntStats"></small></div>
+    <div id="difficulties"></div>
+    <div class="actions"><button id="huntBack">返回</button><button id="huntRole"></button><button class="primary" id="launch"></button></div>
+  </section>
+
+  <section data-page="awards" id="achievements" class="panel" hidden>
+    <div class="rowTitle"><h2>成就与战绩</h2><b id="earned"></b><button id="archiveBack">返回</button></div>
+    <div class="progress"><i id="medalLine"></i></div>
+    <div id="medalTabs" class="popTabs" role="tablist" aria-label="成就分类"></div>
+    <details><summary>最快击败记录</summary><div class="record"><b>巨兽</b><span>普通</span><span>困难</span><span>噩梦</span></div><div id="records"></div></details>
+    <div id="medals"></div>
+  </section>
+
+  <section id="dossier" aria-label="队员档案">
+    <div id="showcase"><canvas id="pilotModel"></canvas></div>
+    <div class="actorActions"><span>拖动旋转</span><button id="closeUp">面部特写</button></div>
+    <article><div><strong id="callsignZh"></strong><small id="callsignEn"></small></div>
+      <b id="service"></b><p id="history"></p></article>
+  </section>
+
+  <section data-page="classes" id="roster" class="panel" hidden>
+    <strong id="deploy"></strong>
+    <h2>选择职业</h2>
+    <p class="muted" id="roleTip"></p>
+    <button data-role="0"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 18 16 9 28 18M4 25 16 16 28 25M11 6h10"/></svg><b>突击兵</b><strong>步枪</strong><small><span></span><span></span></small><kbd>1</kbd></button>
+    <button data-role="1"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M16 3 27 7V16L24 22 16 29 8 22 5 16V7ZM16 9V22M11 13H21"/></svg><b>火箭兵</b><strong>火箭弹</strong><small><span></span><span></span></small><kbd>2</kbd></button>
+    <button data-role="2"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M16 5A11 11 0 1 1 15.99 5M16 1V10M16 22V31M1 16H10M22 16H31M15 16H17"/></svg><b>狙击兵</b><strong>狙击枪</strong><small><span></span><span></span></small><kbd>3</kbd></button>
+    <button data-role="3"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4H20V12H28V20H20V28H12V20H4V12H12Z"/></svg><b>医疗兵</b><strong>医疗枪</strong><small><span></span><span></span></small><kbd>4</kbd></button>
+    <button data-role="4"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 23 4 5 4 10 19 25M10 22 27 5 27 10 13 25M6 19 14 27M9 24 4 29M26 19 18 27M23 24 28 29"/></svg><b>自由翼兵</b><strong>弧光刃</strong><small><span></span><span></span></small><kbd>5</kbd></button>
+    <div id="abilityNotes">
+      <div><kbd>Shift</kbd><b id="moveName"></b><span id="moveInfo"></span><i id="moveCost"></i></div>
+      <div><kbd>F</kbd><b id="ultName"></b><span id="ultInfo"></span><i id="ultCost"></i></div>
+    </div>
+    <button id="roleBack">返回主菜单</button>
+  </section>
+
+  <section data-page="help" id="guide" class="panel" hidden>
+    <div class="guideHead">
+      <div><span class="panelKicker">FIELD MANUAL // 救世指南</span><h2>操作指南</h2></div>
+      <button id="guideClose" class="closeBtn" type="button" aria-label="关闭指南">✕</button>
+    </div>
+    <div id="guideTabs" class="popTabs" role="tablist" aria-label="指南分类">
+      <button type="button" role="tab" data-tab="controls" aria-selected="true">核心操控</button>
+      <button type="button" role="tab" data-tab="kaiju" aria-selected="false">巨兽攻防</button>
+      <button type="button" role="tab" data-tab="roles" aria-selected="false">职业与连招</button>
+      <button type="button" role="tab" data-tab="coop" aria-selected="false">联机救援</button>
+    </div>
+    <div class="guideBody">
+      <div class="guidePane" data-pane="controls">
+        <div class="row"><span>移动 · 跳跃 · 翻滚闪避</span><b>WASD / 方向键 · 空格 · E</b></div>
+        <div class="row"><span>瞄准 · 开火 · 放大 / 突进</span><b>鼠标移动 · 左键 · 右键</b></div>
+        <div class="row"><span>钩锁 · 摆荡 · 松钩</span><b>Q（45米内）· A/D · 空格</b></div>
+        <div class="row"><span>职业位移 · 终极技能</span><b>Shift · F</b></div>
+        <div class="row"><span>切换职业 · 装填 · 重建/救援</span><b>1 – 5 / 滚轮 · R · 长按 X</b></div>
+        <div class="row"><span>暂停菜单 · 菜单操控</span><b>Esc / P · WASD + Enter</b></div>
+        <div class="guideCard">
+          <b>视角与指针锁定</b>
+          <p>作战时鼠标自动隐藏，直接移动鼠标转向。按 <em>Esc</em> 或 <em>P</em> 打开暂停菜单；若浏览器限制指针锁定，按 <em>Enter</em> 可重试锁定。</p>
+        </div>
+        <div class="guideCard">
+          <b>立体机动钩锁</b>
+          <p>全职业均可钩住 <em>45 米</em> 内的巨兽或大楼。钩楼时按 <em>A / D</em> 侧向摆荡，命中屋沿会自动翻跃至楼顶。</p>
+        </div>
+      </div>
+
+      <div class="guidePane" data-pane="kaiju" hidden>
+        <div class="guideGrid">
+          <div class="statChip"><em>核心 ×3.0</em><span>最高爆发与仇恨</span></div>
+          <div class="statChip"><em>眼部 ×2.5</em><span>破眼失明，防盲扫</span></div>
+          <div class="statChip"><em>背晶 ×2.0</em><span>摧毁可封锁陨火</span></div>
+          <div class="statChip"><em>破甲追击</em><span>本人 ×1.35 / 队友 ×1.6</span></div>
+        </div>
+        <div class="guideCard">
+          <b>避开冲击波</b>
+          <p>看准波前按 <em>空格</em> 起跳。熔潮的风环向外扩散，烬皇的火环却向内收。绕到霜棘侧后方，避开砧岳的十字裂纹。裂礁的水墙会合拢，渊蛇的毒浪会留下酸液。</p>
+        </div>
+        <div class="guideCard">
+          <b>五层护甲 · 五分钟攻防</b>
+          <p>巨兽拥有五层护甲，每分钟最后 <em>15 秒</em> 为强攻破甲窗口。前 <em>25 秒</em> 完成当轮集火目标可延长失衡、削弱下一击，并刷新存活队员的钩锁与位移。</p>
+        </div>
+        <div class="guideCard">
+          <b>部位破坏与打断</b>
+          <p><em>破膝</em>打断突进（双膝破后跪地 5 秒并转为爬行）；<em>破臂</em>解除合掌抓人；<em>断角</em>削弱爆发；<em>断尾</em>封锁旋扫；引诱突进撞断大楼可利用坍塌楼体压制巨兽。</p>
+        </div>
+        <div class="guideCard">
+          <b>部位再生与暴走</b>
+          <p>部位发出青光再生时集火该断面可打断（再生只恢复部位耐久，总血量不变）。连续打断两次再生会引发狂暴暴走；单人普通难度 <em>✚</em> 亮起后可紧急复起一次。</p>
+        </div>
+      </div>
+
+      <div class="guidePane" data-pane="roles" hidden>
+        <div class="guideCard accent">
+          <b>自由翼兵 · 沈砚（弧光刃）</b>
+          <p>钩中胸口核心自动飞斩并贴附 <em>2.4 秒</em>，按住左键连斩；钩中其他部位按住 <em>A / D</em> 绕背。空中按 <em>Q</em> 换钩（每命中 4 次补充 1 次），右键朝准星或方向突进。满能按 <em>F</em> 发动「流光八斩」，近战距离 <em>5.2 米</em>。</p>
+        </div>
+        <div class="guideCard">
+          <b>突击 / 火箭 / 狙击 / 医疗</b>
+          <p>各职业独立累计充能与熟练度。医疗兵左键治疗（每恢复 1 点获 <em>5 点能量</em>）、右键自愈；满能按 <em>F</em> 释放大招期间无法切职业。位移冷却全职业共用。</p>
+        </div>
+        <div class="guideCard">
+          <b>职业技能联动（联机）</b>
+          <p>两名不同职业队员在 <em>3 秒</em> 内先后按 <em>Shift</em> 或 <em>F</em> 即可触发双职业联动增益，全队共享强力加成。</p>
+        </div>
+      </div>
+
+      <div class="guidePane" data-pane="coop" hidden>
+        <div class="row"><span>铭牌救援 · 靠近橙色铭牌</span><b>长按 X</b></div>
+        <div class="row"><span>接替吸引仇恨 · 掩护队友</span><b>按 T</b></div>
+        <div class="guideCard">
+          <b>倒地救援与返场规则</b>
+          <p>普通队员回收后 <em>18 秒</em> 返场，医疗兵回收仅需 <em>12 秒</em>；医疗兵大招可将已回收队友的剩余等待缩短至最多 <em>8 秒</em>。未回收无法返场，全员倒地立即失败。</p>
+        </div>
+        <div class="guideCard">
+          <b>仇恨接力与破心绕背</b>
+          <p>首次命中弱点吸引 <em>6 秒</em> 仇恨，期间队友可按 <em>T</em> 接手掩护。巨兽用手护心时绕到背后输出，长时间原地开火会引来连续追猎。</p>
+        </div>
+      </div>
+    </div>
+    <div class="actions"><button id="tutorial">重温教学</button><button class="primary" id="return">返回主菜单</button></div>
+  </section>
+
+  <section data-page="lobby" class="panel" id="lobby" hidden></section>
+
+  <section data-page="match" id="hud" hidden>
+    <div id="entry" hidden>
+      <div class="entryTitle"><small id="entryIndex"></small><strong id="entryName"></strong><span id="entryType"></span></div>
+      <div id="skipLabel"></div><div id="entryMeter"></div>
+    </div>
+    <div id="coach" hidden><small id="coachStep"></small><strong id="coachTitle"></strong><span id="coachText"></span><i>G　跳过教学</i></div>
+    <div id="reward" hidden></div>
+    <div id="scope" hidden></div>
+    <div id="squadStatus">
+      <div id="team"></div>
+      <aside id="evac" hidden><header><strong id="evacName"></strong><b id="evacTime"></b></header><div><span id="evacHint"></span><b id="evacPct"></b></div><i></i></aside>
+      <div id="teamBonus" hidden><span id="drawThreat"></span><strong id="linkClock"></strong><span id="linkEffect"></span></div>
+    </div>
+    <div class="boss">
+      <div><span id="wave"></span><div><strong id="bossName"></strong> <small id="armorStage"></small></div><span id="bossHP"></span></div>
+      <div class="bar"><i id="bossLoss"></i><i id="bossFill"></i><i class="phaseTick"></i><i class="phaseTick"></i></div>
+      <div id="siege" hidden><time id="combatClock"></time><span id="armorTime"></span><b id="huntObjective"></b><strong id="reviveMark" hidden>✚</strong><i id="siegeTrack"></i></div>
+      <div id="overload" hidden><i></i></div>
+      <div class="status"><span id="cast"></span><span id="aggro"></span></div>
+      <div id="fracture"></div>
+    </div>
+    <div id="damageVignette"></div>
+    <div id="reticle"><i></i></div>
+    <div id="sight" hidden aria-hidden="true"><svg viewBox="0 0 64 64" fill="none">
+      <path d="M19 10H11V18 M45 10H53V18 M19 54H11V46 M45 54H53V46" stroke="currentColor" stroke-width="2.6"/>
+      <circle cx="32" cy="32" r="25" pathLength="100" stroke-width="3.2" stroke="currentColor" stroke-dasharray="100" transform="rotate(-90 32 32)"/>
+    </svg></div>
+    <div id="target"></div>
+    <div id="trait"></div>
+    <div id="contactMark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="hit"></div>
+    <div id="alert"></div>
+    <div id="threat" aria-hidden="true" hidden><i></i><i></i></div>
+    <div id="middle"></div>
+    <div id="vitals" class="lower"><div><b>✚</b> <strong id="hp"></strong> <small> / 100</small></div>
+      <div class="bar"><i id="hpLoss"></i><i id="hpFill"></i></div>
+    </div>
+    <div id="ammo" class="lower"><div id="gun"></div><span id="roleGlyph" aria-hidden="true"></span><strong id="rounds"></strong><small id="capacity"></small>
+      <div class="bar"><i id="charge"></i></div>
+    </div>
+    <div id="abilityBar">
+      <div class="skills"><span id="dash"></span><span id="hook"></span><span id="rebuild"></span></div>
+      <div id="moveKey"><kbd>SHIFT</kbd><b></b><span></span><i></i></div>
+      <div id="ultimateKey"><kbd>F</kbd><b></b><span></span><i></i></div>
+    </div>
+    <div id="hint"></div>
+    <button id="pauseBtn" title="菜单 (Esc)" aria-label="打开菜单">Ⅱ</button>
+  </section>
+
+  <section data-page="pause" class="panel" hidden>
+    <span class="panelKicker">SYSTEM PAUSED // 作战暂停</span>
+    <h2 id="pauseTitle"></h2><p id="pauseInfo"></p>
+    <div class="actions">
+      <button class="primary" id="resume">继续作战</button>
+      <button id="pauseRestart" hidden>重新开始</button>
+      <button id="pauseGuide">操作指南</button>
+      <button id="exit">撤离战场</button>
+    </div>
+    <div class="pauseHint">按 <kbd>Esc</kbd> 或 <kbd>P</kbd> 随时回到战斗</div>
+  </section>
+
+  <section data-page="result" class="panel" hidden>
+    <h2 id="outcome"></h2><p id="report"></p><div id="score"></div><p id="unlocked"></p><div id="rewards"></div>
+    <div class="actions"><button id="again">再战一次</button><button class="primary" id="continue">选择关卡</button><button id="back">返回主菜单</button></div>
+  </section>
+
+  <div id="toast" role="status" hidden></div>
+  <script src="./game.js"></script>
+</body>
+</html>
