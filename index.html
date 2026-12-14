@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>我来拯救世界 · I WILL SAVE THE WORLD</title>
-  <link rel="stylesheet" href="./1b3353a08e5763f1cd2e8f59.css">
+  <link rel="stylesheet" href="./65571efaa65ec2e153aac882.css">
 </head>
 <body data-screen="boot">
   <canvas id="world" tabindex="0" aria-label="星港市战场"></canvas>
@@ -100,7 +100,7 @@
       <div class="menuNav">
         <button id="classes"><svg viewBox="0 0 24 24"><path d="M3 5l9 5 9-5M3 11l9 5 9-5M3 17l9 5 9-5"/></svg><span id="currentRole">突击兵</span><em class="swapGlyph" aria-hidden="true">⇄</em></button>
         <button id="collection"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 01-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5M6 21h12"/></svg>成就 <small id="boardCount"></small></button>
-        <button id="help"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4ZM8 9h2m3 0h2m3 0h-1M8 13h8"/></svg>指南</button>
+        <button id="help"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4ZM8 9h2m3 0h2m3 0h-1M8 13h8"/></svg>操作指南<kbd>H</kbd></button>
       </div>
     </div>
     <div class="folio">
@@ -165,13 +165,43 @@
       <button id="guideClose" class="closeBtn" type="button" aria-label="关闭指南">✕</button>
     </div>
     <div id="guideTabs" class="popTabs" role="tablist" aria-label="指南分类">
-      <button type="button" role="tab" data-tab="controls" aria-selected="true">核心操控</button>
+      <button type="button" role="tab" data-tab="quick" aria-selected="true">快速上手</button>
+      <button type="button" role="tab" data-tab="controls" aria-selected="false">核心操控</button>
       <button type="button" role="tab" data-tab="kaiju" aria-selected="false">巨兽攻防</button>
       <button type="button" role="tab" data-tab="roles" aria-selected="false">职业与连招</button>
       <button type="button" role="tab" data-tab="coop" aria-selected="false">联机救援</button>
     </div>
     <div class="guideBody">
-      <div class="guidePane" data-pane="controls">
+      <div class="guidePane" data-pane="quick">
+        <div class="quickGrid">
+          <article>
+            <svg viewBox="0 0 42 42" aria-hidden="true"><path d="m15 28 7-9-6-4 4-6 10 4 4 9 6-1M6 37l9-3 5-9 6 4-1 9M8 23l4-7 5-1M3 12h10M5 27h6"/><circle cx="28" cy="6" r="3"/></svg>
+            <h3>移动和闪避</h3>
+            <p><kbd>WASD</kbd> 移动　<kbd>E</kbd> 翻滚</p>
+            <p><kbd>空格</kbd> 跳过迎面而来的冲击波</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15"/><circle cx="21" cy="21" r="5"/><path d="M21 2v10m0 18v10M2 21h10m18 0h10"/></svg>
+            <h3>瞄准和攻击</h3>
+            <p>移动鼠标瞄准　<kbd>左键</kbd> 攻击</p>
+            <p><kbd>右键</kbd> 放大，医疗兵自愈，翼兵突进</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M2 39 17 24m-4-1 10 7m-6-9 9 7M23 23l6-7-5-5 15-7-3 17-4-3-6 8M3 25l7-7M17 38l6-6"/></svg>
+            <h3>钩锁和摆荡</h3>
+            <p><kbd>Q</kbd> 钩住 45 米内的巨兽或楼房</p>
+            <p><kbd>A</kbd> <kbd>D</kbd> 左右摆荡，再按 <kbd>Q</kbd> 收钩</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 42 42" aria-hidden="true"><path d="m26 2-7 15h15L10 40l8-17H5L26 2Z" fill="currentColor"/></svg>
+            <h3>职业和大招</h3>
+            <p><kbd>Shift</kbd> 职业位移　<kbd>F</kbd> 满能开大</p>
+            <p><kbd>1–5</kbd> 或滚轮切换职业</p>
+          </article>
+        </div>
+        <div class="quickHint"><b>第一战</b><span>盯住熔潮胸口发光的核心。它张嘴喷火时，立刻往外跑，拉开距离。</span></div>
+      </div>
+      <div class="guidePane" data-pane="controls" hidden>
         <div class="row"><span>移动 · 跳跃 · 翻滚闪避</span><b>WASD / 方向键 · 空格 · E</b></div>
         <div class="row"><span>瞄准 · 开火 · 放大 / 突进</span><b>鼠标移动 · 左键 · 右键</b></div>
         <div class="row"><span>发射 / 立即收钩</span><b>Q（45 米内）· 再按 Q</b></div>
@@ -242,7 +272,7 @@
         </div>
       </div>
     </div>
-    <div class="actions"><button id="tutorial">重温教学</button><button class="primary" id="return">返回主菜单</button></div>
+    <div class="actions"><span class="guideEscape"><kbd>Esc</kbd> 关闭</span><button id="tutorial">重温教学</button><button class="primary" id="return">返回主菜单</button></div>
   </section>
 
   <section data-page="lobby" class="panel" id="lobby" hidden></section>
@@ -314,6 +344,6 @@
   </section>
 
   <div id="toast" role="status" hidden></div>
-  <script src="./ad980fe7cfb589eaa60661d8.js"></script>
+  <script src="./68d0ecf801600b4ce8b91950.js"></script>
 </body>
 </html>
